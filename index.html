@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUMAROLE — a cliffside hotel (concept)</title>
+<meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
+<link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/bodoni-moda-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/bodoni-moda-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
+/* 1rem = 10 design px (desktop 1440 x 900, mobile 390) */
+:root{--bone:#ECE6DC;--bas:#0B0B0C;--char:#121314;--amber:#C98A4B;--line:rgba(236,230,220,.16)}
+html{font-size:min(calc(100vw / 144),calc(100vh / 90));background:#000}
+@media (max-width:899px){html{font-size:min(calc(100vw / 39),11.6px)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bas);color:var(--bone);font-family:Manrope,system-ui,sans-serif;font-size:1.6rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,canvas{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:'Bodoni Moda',Didot,serif;font-weight:400;letter-spacing:-.015em}
+h1.serif,h2.serif,h3.serif{line-height:1}
+.wrap{width:144rem;margin:0 auto;position:relative}
+.tag{font-size:1.2rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.tag.amber{color:var(--amber);opacity:1}
+.muted{opacity:.72}
+.btn{display:inline-flex;align-items:center;gap:1.2rem;height:5.2rem;padding:0 2.8rem;font-size:1.2rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--bone);color:var(--bas);transition:background .25s,color .25s}
+.btn:hover{background:#fff}
+.btn i{font-style:normal;font-size:1.5rem;font-weight:400;letter-spacing:0;transition:transform .3s}
+.btn:hover i{transform:translateX(.4rem)}
+.btn.ghost{background:none;color:var(--bone);box-shadow:inset 0 0 0 1px rgba(236,230,220,.45);height:4.4rem}
+.btn.ghost:hover{background:rgba(236,230,220,.08)}
+.lnk{display:inline-flex;gap:1rem;padding-bottom:.6rem;border-bottom:1px solid rgba(236,230,220,.5);font-size:1.4rem;font-weight:500;transition:border-color .25s}
+.lnk:hover{border-color:var(--bone)}
+.lnk i{font-style:normal;transition:transform .3s}.lnk:hover i{transform:translateX(.4rem)}
+.dsk{display:block}.mob{display:none}
+@media (max-width:899px){.dsk{display:none!important}.mob{display:block}.wrap{width:100%}}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:10rem;transition:background .4s,height .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(11,11,12,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);height:7.6rem;border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8rem}
+.mark{font-size:1.6rem;font-weight:600;letter-spacing:.42em}
+.links{position:absolute;left:54rem;display:flex;gap:4rem;font-size:1.3rem;font-weight:500}
+.links a{opacity:.85;transition:opacity .2s}.links a:hover{opacity:1}
+.menu-btn{display:none;width:4.4rem;height:4.4rem;place-items:center}
+.menu-btn span{display:block;width:2.2rem;height:1px;background:var(--bone);margin:.35rem 0}
+@media (max-width:899px){.nav{height:6.4rem}.nav.solid{height:6.4rem}.nav .wrap{padding:0 1.2rem 0 2rem}.links,.nav .btn{display:none}.menu-btn{display:grid}.mark{font-size:1.4rem}}
+
+/* HERO: pinned scroll through one day */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#05070a}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.hero .wrap{height:100%}
+.h-copy{position:absolute;left:8rem;bottom:9.4rem;width:72rem}
+.h-copy .tag{display:block;margin-bottom:2rem}
+.h-copy h1{font-size:10.4rem;line-height:.96}
+.h-copy h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.h-copy h1 .ln>span{display:block}
+.h-copy p{margin-top:2.4rem;font-size:1.7rem;opacity:.85}
+.book{position:absolute;right:8rem;bottom:8rem;display:flex;align-items:center;background:rgba(11,11,12,.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line)}
+.book .f{padding:1.8rem 2.4rem;border-right:1px solid var(--line);min-width:12.6rem}
+.book .f small{display:block;font-size:1rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.book .f b{display:block;font-weight:400;font-size:1.5rem;margin-top:.4rem}
+.book .btn{margin:1.4rem}
+.clock{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;opacity:0}
+.clock b{display:block;font-size:16rem;line-height:1;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock span{display:block;margin-top:2rem}
+.h-end{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;opacity:0;pointer-events:none}
+.h-end h2{font-size:8rem;line-height:1}
+.scroll-cue{position:absolute;left:50%;bottom:3rem;transform:translateX(-50%);font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.scroll-cue::after{content:'';display:block;width:1px;height:3.2rem;background:var(--bone);margin:1rem auto 0;animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.prog{position:absolute;left:8rem;right:8rem;top:12rem;height:1px;background:var(--line);opacity:0}
+.prog i{position:absolute;inset:0;background:var(--bone);transform-origin:left;transform:scaleX(0)}
+@media (max-width:899px){
+ .h-copy{left:2rem;right:2rem;width:auto;bottom:17rem}
+ .h-copy h1{font-size:4.6rem;line-height:1}
+ .h-copy p{font-size:1.5rem;margin-top:1.6rem}
+ .book{left:2rem;right:2rem;bottom:2.4rem;flex-wrap:wrap}
+ .book .f{flex:1;min-width:0;padding:1.2rem 1.4rem}.book .f:nth-child(3){border-right:0}
+ .book .btn{width:100%;margin:0;justify-content:center}
+ .clock b{font-size:9.6rem}
+ .h-end h2{font-size:4.8rem;padding:0 2rem}
+ .prog{left:2rem;right:2rem;top:8rem}
+ .scroll-cue{display:none}
+}
+
+/* Generic section bits */
+.sec{position:relative;overflow:hidden}
+.media{position:relative;overflow:hidden;background:#1a1b1d}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media .vt{position:absolute;left:1.6rem;top:1.6rem;font-size:1rem;letter-spacing:.16em;padding:.6rem 1rem;background:rgba(0,0,0,.45)}
+.h2{font-size:7.2rem;line-height:1}
+.rv{will-change:transform,opacity}
+
+/* INTRO */
+.intro{background:var(--bas)}
+.intro .wrap{height:76rem}
+.intro h2{position:absolute;left:7.6rem;top:15rem;font-size:8rem;line-height:1}
+.intro p{position:absolute;left:8rem;top:52rem;width:47rem;font-size:1.8rem;line-height:1.6}
+.intro .media{position:absolute;left:82rem;top:10rem;width:54rem;height:56rem}
+@media (max-width:899px){
+ .intro .wrap{height:auto;padding:8rem 2rem}
+ .intro h2,.intro p,.intro .media{position:static;width:auto}
+ .intro h2{font-size:5rem}.intro p{font-size:1.6rem;margin-top:2.4rem}
+ .intro .media{height:42rem;margin-top:4rem}
+}
+
+/* ROOMS */
+.rooms{background:var(--char)}
+.rooms .wrap{padding:12rem 8rem 12rem}
+.rooms .top{display:flex;justify-content:space-between;align-items:flex-start}
+.rooms .top .media{width:24rem;height:30rem}
+.rooms h2{margin-top:2rem}
+.cards{display:grid;grid-template-columns:repeat(3,40rem);gap:3.2rem;margin-top:4.4rem}
+.card .media{height:48rem}
+.card h3{font-size:3rem;margin-top:2.4rem;line-height:1.1}
+.card p{font-size:1.4rem;opacity:.6;margin-top:.8rem}
+.card .lnk{margin-top:1.8rem}
+@media (max-width:899px){
+ .rooms .wrap{padding:8rem 2rem}
+ .rooms .top{display:block}.rooms .top .media{display:none}
+ .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:3.2rem -2rem 0;padding:0 2rem;scrollbar-width:none}
+ .cards::-webkit-scrollbar{display:none}
+ .card{scroll-snap-align:start}.card .media{height:40rem}
+}
+
+/* POOL */
+.pool{height:90rem}
+.pool>.media{position:absolute;inset:0}
+.pool .shade{position:absolute;inset:auto 0 0;height:50rem;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.pool .wrap{height:100%}
+.pool .txt{position:absolute;left:8rem;bottom:10rem}
+.pool .txt h2{font-size:8rem;margin-top:2rem}
+.pool .inset{position:absolute;right:8rem;bottom:6rem;width:34rem;height:42rem}
+@media (max-width:899px){
+ .pool{height:auto}.pool>.media{position:relative;height:56rem}
+ .pool .wrap{position:absolute;inset:0}.pool .txt{left:2rem;right:2rem;bottom:4rem}.pool .txt h2{font-size:4.6rem}
+ .pool .inset{display:none}
+}
+
+/* DINING */
+.dining .wrap{height:100rem}
+.dining>.wrap>.media{position:absolute;left:-0rem;top:7rem;width:78rem;height:86rem}
+.dining .txt{position:absolute;left:86rem;top:19rem;width:46rem}
+.dining h2{font-size:6.8rem;margin-top:2rem}
+.dining p{margin-top:2.4rem;font-size:1.7rem}
+.dining .dish{width:30rem;height:30rem;margin-top:4rem}
+.dining .lnk{margin-top:3rem}
+@media (max-width:899px){
+ .dining .wrap{height:auto;padding-bottom:8rem}
+ .dining>.wrap>.media{position:relative;width:100%;height:50rem;top:0}
+ .dining .txt{position:static;width:auto;padding:4.8rem 2rem 0}.dining h2{font-size:4.6rem}
+ .dining .dish{width:100%;height:30rem}
+}
+
+/* SPA */
+.spa{height:86rem}
+.spa>.media{position:absolute;inset:0}
+.spa .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.15))}
+.spa .txt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.spa h2{font-size:9.2rem;line-height:.98;margin:2.4rem 0 3.6rem}
+@media (max-width:899px){.spa{height:70rem}.spa h2{font-size:5rem}}
+
+/* EXPERIENCES */
+.exp{background:var(--char)}
+.exp .wrap{padding:12rem 8rem}
+.exp .sub{margin-top:1.6rem;opacity:.7}
+.exp .cards{margin-top:6.4rem}
+.exp .card .media{height:50rem}
+@media (max-width:899px){.h2{font-size:4.6rem}.exp .wrap{padding:8rem 2rem}.exp .card .media{height:40rem}}
+
+/* LOCATION */
+.loc .wrap{height:82rem}
+.loc .media{position:absolute;left:8rem;top:11rem;width:80rem;height:60rem}
+.loc .txt{position:absolute;left:96.4rem;top:15rem;width:40rem}
+.loc h2{font-size:6rem}
+.loc p{margin-top:2.4rem;font-size:1.7rem}
+.facts{margin-top:5rem;display:grid;gap:2.8rem}
+.facts small{display:block;font-size:1.1rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+.facts b{display:block;font-weight:400;font-size:1.7rem;margin-top:.4rem}
+@media (max-width:899px){.loc .wrap{height:auto;padding:8rem 2rem}.loc .media,.loc .txt{position:static;width:auto}.loc .media{height:36rem}.loc .txt{margin-top:4rem}.loc h2{font-size:4.6rem}}
+
+/* NIGHT + FOOTER */
+.night{height:100rem}
+.night>.media{position:absolute;inset:0}
+.night .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 10%,rgba(0,0,0,.2) 70%)}
+.night .txt{position:absolute;left:0;right:0;top:30rem;text-align:center}
+.night h2{font-size:11.6rem;line-height:1;margin:2.4rem 0 4.4rem}
+.foot{position:absolute;left:8rem;right:8rem;bottom:4rem;border-top:1px solid var(--line);padding-top:4rem;display:flex;justify-content:space-between;align-items:flex-start;font-size:1.3rem}
+.foot nav{display:flex;gap:3.2rem;opacity:.75}
+.foot .credit{font-size:1.2rem;opacity:.5;margin-top:1.2rem}
+@media (max-width:899px){.night{height:auto;min-height:84rem;padding-bottom:4rem}.night .txt{top:22rem}.night h2{font-size:5.6rem}.foot{position:absolute;left:2rem;right:2rem;flex-direction:column;gap:2rem}.foot nav{flex-wrap:wrap;gap:1.6rem 2.4rem}}
+
+/* MENU + TOAST */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bas);opacity:0;pointer-events:none;transition:opacity .35s;padding:2rem}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;height:4.4rem}
+.sheet .x{width:4.4rem;height:4.4rem;font-size:2.4rem}
+.sheet nav{margin-top:6rem;display:grid}
+.sheet nav a{font-size:4.4rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.sheet .btn{position:absolute;left:2rem;right:2rem;bottom:3rem;justify-content:center}
+.toast{position:fixed;left:50%;bottom:3rem;z-index:70;transform:translate(-50%,2rem);opacity:0;transition:.35s;background:var(--bone);color:var(--bas);font-size:1.4rem;padding:1.4rem 2.4rem;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* hidden-until-animated states */
+.pre .h-copy h1 .ln>span{transform:translateY(110%)}
+.pre .h-copy .tag,.pre .h-copy p,.pre .book{opacity:0}
+.anim .rv{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim','pre')</script>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="mark" href="#top" data-go="top">FUMAROLE</a>
+  <nav class="links"><a href="#rooms" data-go="rooms">Stay</a><a href="#dining" data-go="dining">Dine</a><a href="#spa" data-go="spa">Spa</a><a href="#exp" data-go="exp">Experiences</a><a href="#loc" data-go="loc">Location</a></nav>
+  <a class="btn ghost" href="#book" data-go="book">Book a stay <i>→</i></a>
+  <button class="menu-btn" aria-label="Menu" data-menu><i><span></span><span></span></i></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+ <canvas id="day" aria-label="The hotel on the cliff, from dawn to night"></canvas>
+ <div class="shade"></div>
+ <div class="wrap">
+  <div class="prog" id="prog"><i></i></div>
+  <div class="h-copy" id="hcopy">
+   <span class="tag" id="htag">06:12 — Dawn</span>
+   <h1 class="serif"><span class="ln"><span>Carved into the</span></span><span class="ln"><span>edge of the sea.</span></span></h1>
+   <p>Twelve rooms cut into a black basalt cliff,<br class="dsk"> facing nothing but the open Atlantic.</p>
+  </div>
+  <div class="book" id="bookbar">
+   <div class="f"><small>Arrival</small><b>12 Mar</b></div>
+   <div class="f"><small>Departure</small><b>15 Mar</b></div>
+   <div class="f"><small>Guests</small><b>2 adults</b></div>
+   <button class="btn" data-toast>Check availability <i>→</i></button>
+  </div>
+  <div class="clock" id="clock"><b class="serif" id="clockT">06:12</b><span class="tag" id="clockL">Dawn</span></div>
+  <div class="h-end" id="hend"><h2 class="serif">One day at the<br>edge of the island.</h2></div>
+ </div>
+</section>
+
+<section class="sec intro">
+ <div class="wrap">
+  <h2 class="serif rv">Twelve rooms.<br>One cliff.<br>No noise.</h2>
+  <p class="muted rv">Fumarole sits where the island runs out of land. Every room is cut into the rock, every window faces the sea, and the only schedule is the light.</p>
+  <div class="media rv zoom"><img src="img/texture.webp" alt="Black basalt rock wall with water droplets" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="sec rooms" id="rooms">
+ <div class="wrap">
+  <div class="top"><div><span class="tag rv">07:30 — Morning</span><h2 class="h2 serif rv">Rooms that open<br>onto the morning.</h2></div>
+   <div class="media rv"><video src="vid/coffee.mp4" poster="img/coffee.webp" muted loop playsinline preload="none"></video></div></div>
+  <div class="cards">
+   <article class="card rv"><div class="media"><video src="vid/suite.mp4" poster="img/suite.webp" muted loop playsinline preload="none"></video></div><h3 class="serif">The Cliff Suite</h3><p>48 m² · Sea view · from €680</p><a class="lnk" href="#book" data-go="book">View room <i>→</i></a></article>
+   <article class="card rv"><div class="media zoom"><img src="img/cave-room.webp" alt="Bedroom carved into black rock" loading="lazy"></div><h3 class="serif">The Cave Room</h3><p>36 m² · Carved in rock · from €540</p><a class="lnk" href="#book" data-go="book">View room <i>→</i></a></article>
+   <article class="card rv"><div class="media zoom"><img src="img/sea-villa.webp" alt="Stone villa with a plunge pool over the sea" loading="lazy"></div><h3 class="serif">The Sea Villa</h3><p>90 m² · Private plunge pool · from €1,150</p><a class="lnk" href="#book" data-go="book">View room <i>→</i></a></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec pool">
+ <div class="media zoom"><img src="img/pool.webp" alt="Infinity pool on the cliff terrace at midday" loading="lazy"></div>
+ <div class="shade"></div>
+ <div class="wrap">
+  <div class="txt"><span class="tag rv">12:40 — Midday</span><h2 class="serif rv">The pool hangs<br>over the Atlantic.</h2></div>
+  <div class="media inset rv"><video src="vid/pool-edge.mp4" poster="img/pool-edge.webp" muted loop playsinline preload="none"></video></div>
+ </div>
+</section>
+
+<section class="sec dining" id="dining">
+ <div class="wrap">
+  <div class="media"><video src="vid/dining.mp4" poster="img/dining.webp" muted loop playsinline preload="none"></video></div>
+  <div class="txt">
+   <span class="tag amber rv">18:50 — Golden hour</span>
+   <h2 class="serif rv">Dinner on the<br>last warm stone.</h2>
+   <p class="muted rv">One long table on the cliff terrace. What the boats bring in that morning, cooked over fire as the sun goes down.</p>
+   <div class="media dish rv zoom"><img src="img/dish.webp" alt="Grilled fish on a dark ceramic plate" loading="lazy"></div>
+   <a class="lnk rv" href="#book" data-go="book">See the menu <i>→</i></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec spa" id="spa">
+ <div class="media"><video src="vid/spa.mp4" poster="img/spa.webp" muted loop playsinline preload="none"></video></div>
+ <div class="shade"></div>
+ <div class="txt"><span class="tag rv">19:40 — Dusk</span><h2 class="serif rv">Steam, stone<br>and silence.</h2><a class="lnk rv" href="#book" data-go="book">Explore the bathhouse <i>→</i></a></div>
+</section>
+
+<section class="sec exp" id="exp">
+ <div class="wrap">
+  <h2 class="h2 serif rv">Beyond the cliff.</h2>
+  <p class="sub rv">Three ways to spend the hours between breakfast and dinner.</p>
+  <div class="cards">
+   <article class="card rv"><div class="media zoom"><img src="img/sea-caves.webp" alt="Boat entering a sea cave" loading="lazy"></div><h3 class="serif">Sea caves by boat</h3><p>Half day · Morning</p><a class="lnk" href="#book" data-go="book">Book this <i>→</i></a></article>
+   <article class="card rv"><div class="media zoom"><img src="img/cliff-walk.webp" alt="Path along the cliff top" loading="lazy"></div><h3 class="serif">The cliff-top walk</h3><p>2 hours · Any time</p><a class="lnk" href="#book" data-go="book">Book this <i>→</i></a></article>
+   <article class="card rv"><div class="media zoom"><img src="img/stargazing.webp" alt="Stone deck under the Milky Way" loading="lazy"></div><h3 class="serif">Stargazing deck</h3><p>After dark · Clear nights</p><a class="lnk" href="#book" data-go="book">Book this <i>→</i></a></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec loc" id="loc">
+ <div class="wrap">
+  <div class="media rv zoom"><img src="img/aerial.webp" alt="Aerial view of the coastline and the hotel" loading="lazy"></div>
+  <div class="txt">
+   <h2 class="serif rv">Getting here</h2>
+   <p class="muted rv">An island at the edge of the Atlantic. We collect you from the airport; the last ten minutes are along the cliff road.</p>
+   <div class="facts rv"><div><small>From the airport</small><b>45 min by private transfer</b></div><div><small>Arrival</small><b>Any time, we wait up</b></div><div><small>Season</small><b>Open all year</b></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec night" id="book">
+ <div class="media"><video src="vid/night.mp4" poster="img/night.webp" muted loop playsinline preload="none"></video></div>
+ <div class="shade"></div>
+ <div class="txt"><span class="tag rv">22:30 — Night</span><h2 class="serif rv">Stay the night.</h2><button class="btn rv" data-toast>Book a stay <i>→</i></button></div>
+ <footer class="foot">
+  <div><span class="mark">FUMAROLE</span><p class="credit">Concept by Elijah Opeyemi · FUMAROLE is a fictional hotel; all imagery is AI-generated</p></div>
+  <nav><a href="#rooms" data-go="rooms">Stay</a><a href="#dining" data-go="dining">Dine</a><a href="#spa" data-go="spa">Spa</a><a href="#exp" data-go="exp">Experiences</a><a href="#loc" data-go="loc">Location</a><a href="#book" data-go="book">Contact</a></nav>
+ </footer>
+</section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+ <div class="top"><span class="mark">FUMAROLE</span><button class="x" data-close aria-label="Close menu">×</button></div>
+ <nav class="serif"><a href="#rooms" data-go="rooms">Stay</a><a href="#dining" data-go="dining">Dine</a><a href="#spa" data-go="spa">Spa</a><a href="#exp" data-go="exp">Experiences</a><a href="#loc" data-go="loc">Location</a></nav>
+ <a class="btn" href="#book" data-go="book">Book a stay <i>→</i></a>
+</div>
+<div class="toast" id="toast">Concept page: booking isn't live.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const D_N=125, M_N=125;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMob=()=>matchMedia('(max-width:899px)').matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* smooth scroll on desktop */
+let lenis=null;
+if(!reduce&&!isMob()&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+function goTo(id){const el=id==='top'?0:document.getElementById(id);if(lenis)lenis.scrollTo(el,{duration:1.4});else (el===0?scrollTo({top:0,behavior:'smooth'}):el.scrollIntoView({behavior:'smooth'}))}
+
+/* nav, menu, toast */
+const nav=$('#nav'),sheet=$('#sheet'),toast=$('#toast');let tt;
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();sheet.classList.remove('open');goTo(g.dataset.go);return}
+ if(e.target.closest('[data-menu]')){sheet.classList.add('open');return}
+ if(e.target.closest('[data-close]')){sheet.classList.remove('open');return}
+ if(e.target.closest('[data-toast]')){toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)}
+});
+ScrollTrigger.create({start:80,end:'max',onToggle:s=>nav.classList.toggle('solid',s.isActive)});
+
+/* ---------- hero: one day, scrubbed ---------- */
+const cv=$('#day'),cx=cv.getContext('2d',{alpha:false});
+let set=null,frames=[],cur=-1,want=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);cur=-1;draw(want)}
+function loadSet(m){const n=m?M_N:D_N,dir=m?'frames-m':'frames-d';if(set===dir)return;set=dir;frames=new Array(n);
+ const order=[];for(let s=16;s>=1;s=s>>1)for(let i=0;i<n;i+=s)if(!order.includes(i))order.push(i); // coarse first, then fill in
+ order.forEach((i,k)=>{const im=new Image();im.decoding='async';im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{frames[i]=im;if(Math.abs(i-want)<20)draw(want,true)})};setTimeout(()=>{im.src=`${dir}/f${String(i+1).padStart(3,'0')}.webp`},k<8?0:40+k*6);});}
+function nearest(i){if(frames[i])return frames[i];for(let d=1;d<frames.length;d++){if(frames[i-d])return frames[i-d];if(frames[i+d])return frames[i+d]}return null}
+function draw(i,force){want=i;if(i===cur&&!force)return;const im=nearest(i);if(!im)return;cur=i;
+ const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+loadSet(isMob());addEventListener('resize',()=>{loadSet(isMob());size()});size();
+const T0=6*60+12,T1=22*60+30;
+const phase=m=>m<7*60?'Dawn':m<11*60?'Morning':m<16*60?'Midday':m<19*60+15?'Golden hour':m<20*60+30?'Dusk':'Night';
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+function setTime(p){const m=T0+(T1-T0)*p;$('#clockT').textContent=fmt(m);$('#clockL').textContent=phase(m);$('#htag').textContent=fmt(m)+' — '+phase(m)}
+
+const mm=gsap.matchMedia();
+mm.add({motion:'(prefers-reduced-motion: no-preference)'},ctx=>{
+ if(!ctx.conditions.motion){document.documentElement.classList.remove('pre');draw(0);return}
+ /* intro */
+ gsap.set('.h-copy h1 .ln>span',{yPercent:110});gsap.set(['.h-copy .tag','.h-copy p','#bookbar'],{opacity:0});document.documentElement.classList.remove('pre');
+ gsap.timeline({delay:.2}).to('.h-copy h1 .ln>span',{yPercent:0,duration:1.3,ease:'power4.out',stagger:.14})
+  .to(['.h-copy .tag','.h-copy p'],{opacity:1,duration:.9,stagger:.1},'-=.8').to('#bookbar',{opacity:1,duration:.9},'-=.6');
+ /* pinned day */
+ const n=()=>isMob()?M_N:D_N;
+ let lastA=0;const fadeEls=[$('#hcopy'),$('#bookbar')];
+ const tl=gsap.timeline({defaults:{ease:'none'}});
+ tl.to({},{duration:1,onUpdate(){}} ,0)
+   .to('#prog',{opacity:1,duration:.06},.08).to('#prog i',{scaleX:1,duration:.84},.12)
+   .fromTo('#clock',{opacity:0,y:30},{opacity:1,y:0,duration:.1},.14)
+   .to('#clock',{opacity:0,y:-30,duration:.08},.84)
+   .to('#prog',{opacity:0,duration:.05},.9)
+   .fromTo('#hend',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.9);
+ ScrollTrigger.create({trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*3,pin:true,scrub:.6,animation:tl,anticipatePin:1,
+  onUpdate:s=>{const a=Math.min(Math.max((s.progress-.03)/.1,0),1);if(a>0||lastA>0){lastA=a;for(const el of fadeEls){el.style.opacity=1-a;el.style.transform=`translateY(${-40*a}px)`}}const p=Math.min(Math.max((s.progress-.06)/.84,0),1);draw(Math.round(p*(n()-1)));setTime(p)}});
+ /* reveals */
+ $$('.rv').forEach(el=>gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ $$('.zoom img').forEach(im=>gsap.fromTo(im,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ $$('.pool>.media img,.spa>.media video,.night>.media video').forEach(m=>gsap.fromTo(m,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:m.closest('.sec'),start:'top bottom',end:'bottom top',scrub:true}}));
+});
+if(reduce){$$('.rv').forEach(e=>e.style.opacity=1)}
+
+/* play loops only while visible */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
+$$('video').forEach(v=>io.observe(v));
+addEventListener('load',()=>ScrollTrigger.refresh());
+window.__b={lenis:()=>lenis};
+}
+</script>
+</body>
+</html>
