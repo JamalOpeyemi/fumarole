@@ -27,7 +27,7 @@
 @font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
 /* 1rem = 10 design px (desktop 1440 x 900, mobile 390) */
 :root{--bone:#ECE6DC;--bas:#0B0B0C;--char:#121314;--amber:#C98A4B;--line:rgba(236,230,220,.16)}
-html{font-size:min(calc(100vw / 144),calc(100vh / 90));background:#000}
+html{font-size:min(calc(100vw / 144),calc(100vh / 72));background:#000}
 @media (max-width:899px){html{font-size:min(calc(100vw / 39),11.6px)}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bas);color:var(--bone);font-family:Manrope,system-ui,sans-serif;font-size:1.6rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -225,6 +225,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .pre .h-copy .tag,.pre .h-copy p,.pre .book{opacity:0}
 .anim .rv{opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 </style>
 </head>
 <body>
