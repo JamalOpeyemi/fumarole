@@ -15,6 +15,8 @@
 <meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
 
 <meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
+
+<meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -63,7 +65,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 
 /* HERO: pinned scroll through one day */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#05070a}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .hpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%);pointer-events:none}
 .hero .wrap{height:100%}
 .h-copy{position:absolute;left:8rem;bottom:9.4rem;width:72rem}
@@ -239,12 +241,11 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 
 <main id="top">
 <section class="hero" id="hero">
- <canvas id="day" aria-label="The hotel on the cliff, from dawn to night"></canvas>
+ <picture class="hpic"><source media="(max-width:899px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="The hotel cut into a black basalt cliff above the sea, at dawn in the fog" fetchpriority="high" decoding="async"></picture>
  <div class="shade"></div>
  <div class="wrap">
-  <div class="prog" id="prog"><i></i></div>
   <div class="h-copy" id="hcopy">
-   <span class="tag" id="htag">06:12 — Dawn</span>
+   <span class="tag" id="htag">Fumarole · Atlantic coast</span>
    <h1 class="serif"><span class="ln"><span>Carved into the</span></span><span class="ln"><span>edge of the sea.</span></span></h1>
    <p>Twelve rooms cut into a black basalt cliff,<br class="dsk"> facing nothing but the open Atlantic.</p>
   </div>
@@ -254,7 +255,6 @@ h1.serif,h2.serif,h3.serif{line-height:1}
    <div class="f"><small>Guests</small><b>2 adults</b></div>
    <button class="btn" data-toast>Check availability <i>→</i></button>
   </div>
-  <div class="clock" id="clock"><b class="serif" id="clockT">06:12</b><span class="tag" id="clockL">Dawn</span></div>
   <div class="h-end" id="hend"><h2 class="serif">One day at the<br>edge of the island.</h2></div>
  </div>
 </section>
@@ -353,7 +353,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-const D_N=125, M_N=125;
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMob=()=>matchMedia('(max-width:899px)').matches;
@@ -374,49 +374,13 @@ document.addEventListener('click',e=>{
 });
 ScrollTrigger.create({start:80,end:'max',onToggle:s=>nav.classList.toggle('solid',s.isActive)});
 
-/* ---------- hero: one day, scrubbed ---------- */
-const cv=$('#day'),cx=cv.getContext('2d',{alpha:false});
-let set=null,blobs=[],bmp=new Map(),busy=new Set(),cur=-1,want=0,gen=0,sgen=0,natW=1600,natH=900;
-/* frames arrive as compressed files (about 12 MB in all); only a window of about 20 around the current one is unpacked, off the main thread, so memory stays low and scrolling never waits on unpacking */
-const WIN=10;
-function size(){const r=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);cur=-1;bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();gen++;fill();draw(want)}
-function tw(){const s=Math.max(cv.width/natW,cv.height/natH);return Math.min(natW,Math.ceil(natW*s))}
-function unpack(i){if(bmp.has(i)||busy.has(i)||!blobs[i])return;busy.add(i);const g=gen;
- createImageBitmap(blobs[i],{resizeWidth:tw(),resizeQuality:'high'}).then(b=>{busy.delete(i);if(g!==gen||Math.abs(i-want)>WIN+4){b.close();return}bmp.set(i,b);if(Math.abs(i-want)<=2||cur<0)draw(want,true)}).catch(()=>busy.delete(i))}
-function fill(){const n=blobs.length;for(let d=0;d<=WIN;d++){if(want+d<n)unpack(want+d);if(d&&want-d>=0)unpack(want-d)}
- bmp.forEach((b,k)=>{if(Math.abs(k-want)>WIN+4){b.close();bmp.delete(k)}})}
-function loadSet(m){const n=m?M_N:D_N,dir=m?'frames-m':'frames-d';if(set===dir)return;set=dir;sgen++;gen++;blobs=new Array(n);bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();
- const order=[];for(let s=16;s>=1;s=s>>1)for(let i=0;i<n;i+=s)if(!order.includes(i))order.push(i); // coarse first, then fill in
- const sg=sgen;order.forEach((i,k)=>{setTimeout(()=>{fetch(`${dir}/f${String(i+1).padStart(3,'0')}.webp`).then(r=>r.blob()).then(bl=>{if(sg!==sgen)return;blobs[i]=bl;
-  if(i===0)createImageBitmap(bl).then(b=>{natW=b.width;natH=b.height;b.close();cur=-1;fill()});if(Math.abs(i-want)<=WIN)unpack(i)}).catch(()=>{})},k<8?0:40+k*6)})}
-function nearest(i){if(bmp.has(i))return bmp.get(i);for(let d=1;d<=WIN+4;d++){if(bmp.has(i-d))return bmp.get(i-d);if(bmp.has(i+d))return bmp.get(i+d)}return null}
-function draw(i,force){if(i!==want){want=i;fill()}if(i===cur&&!force)return;const im=nearest(i);if(!im)return;cur=i;
- const W=cv.width,H=cv.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
-loadSet(isMob());addEventListener('resize',()=>{loadSet(isMob());size()});size();
-const T0=6*60+12,T1=22*60+30;
-const phase=m=>m<7*60?'Dawn':m<11*60?'Morning':m<16*60?'Midday':m<19*60+15?'Golden hour':m<20*60+30?'Dusk':'Night';
-const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
-function setTime(p){const m=T0+(T1-T0)*p;$('#clockT').textContent=fmt(m);$('#clockL').textContent=phase(m);$('#htag').textContent=fmt(m)+' — '+phase(m)}
-
 const mm=gsap.matchMedia();
 mm.add({motion:'(prefers-reduced-motion: no-preference)'},ctx=>{
- if(!ctx.conditions.motion){document.documentElement.classList.remove('pre');draw(0);return}
+ if(!ctx.conditions.motion){document.documentElement.classList.remove('pre');return}
  /* intro */
- gsap.set('.h-copy h1 .ln>span',{yPercent:110});gsap.set(['.h-copy .tag','.h-copy p','#bookbar'],{opacity:0});document.documentElement.classList.remove('pre');
+ gsap.set('.h-copy h1 .ln>span',{y:0,yPercent:110});gsap.set(['.h-copy .tag','.h-copy p','#bookbar'],{opacity:0});document.documentElement.classList.remove('pre');
  gsap.timeline({delay:.2}).to('.h-copy h1 .ln>span',{yPercent:0,duration:1.3,ease:'power4.out',stagger:.14})
   .to(['.h-copy .tag','.h-copy p'],{opacity:1,duration:.9,stagger:.1},'-=.8').to('#bookbar',{opacity:1,duration:.9},'-=.6');
- /* pinned day */
- const n=()=>isMob()?M_N:D_N;
- let lastA=0;const fadeEls=[$('#hcopy'),$('#bookbar')];
- const tl=gsap.timeline({defaults:{ease:'none'}});
- tl.to({},{duration:1,onUpdate(){}} ,0)
-   .to('#prog',{opacity:1,duration:.06},.08).to('#prog i',{scaleX:1,duration:.84},.12)
-   .fromTo('#clock',{opacity:0,y:30},{opacity:1,y:0,duration:.1},.14)
-   .to('#clock',{opacity:0,y:-30,duration:.08},.84)
-   .to('#prog',{opacity:0,duration:.05},.9)
-   .fromTo('#hend',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.9);
- ScrollTrigger.create({trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*2.2,pin:true,scrub:.35,animation:tl,anticipatePin:1,
-  onUpdate:s=>{const a=Math.min(Math.max((s.progress-.03)/.1,0),1);if(a>0||lastA>0){lastA=a;for(const el of fadeEls){el.style.opacity=1-a;el.style.transform=`translateY(${-40*a}px)`;el.style.visibility=a>=1?'hidden':''}}const p=Math.min(Math.max((s.progress-.06)/.84,0),1);draw(Math.round(p*(n()-1)));setTime(p)}});
  /* reveals */
  $$('.rv').forEach(el=>gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
  $$('.zoom img').forEach(im=>gsap.fromTo(im,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
