@@ -27,7 +27,7 @@
 @font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
 /* 1rem = 10 design px (desktop 1440 x 900, mobile 390) */
 :root{--bone:#ECE6DC;--bas:#0B0B0C;--char:#121314;--amber:#C98A4B;--line:rgba(236,230,220,.16)}
-html{font-size:min(calc(100vw / 144),calc(100vh / 72));background:#000}
+html{font-size:calc(100vw / 144);background:#000}
 @media (max-width:899px){html{font-size:min(calc(100vw / 39),11.6px)}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bas);color:var(--bone);font-family:Manrope,system-ui,sans-serif;font-size:1.6rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -55,7 +55,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 /* NAV */
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:10rem;transition:background .4s,height .4s}
 .nav.solid{background:rgba(11,11,12,.94);height:7.6rem;border-bottom:1px solid var(--line)}
-.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8rem}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6rem}
 .mark{font-size:1.6rem;font-weight:600;letter-spacing:.42em}
 .links{position:absolute;left:54rem;display:flex;gap:4rem;font-size:1.3rem;font-weight:500}
 .links a{opacity:.85;transition:opacity .2s}.links a:hover{opacity:1}
@@ -68,13 +68,13 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .hero .hpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%);pointer-events:none}
 .hero .wrap{height:100%}
-.h-copy{position:absolute;left:8rem;bottom:9.4rem;width:72rem}
+.h-copy{position:absolute;left:6rem;bottom:9.4rem;width:72rem}
 .h-copy .tag{display:block;margin-bottom:2rem}
 .h-copy h1{font-size:10.4rem;line-height:.96}
 .h-copy h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .h-copy h1 .ln>span{display:block}
 .h-copy p{margin-top:2.4rem;font-size:1.7rem;opacity:.85}
-.book{position:absolute;right:8rem;bottom:8rem;display:flex;align-items:center;background:rgba(11,11,12,.86);border:1px solid var(--line)}
+.book{position:absolute;right:6rem;bottom:8rem;display:flex;align-items:center;background:rgba(11,11,12,.86);border:1px solid var(--line)}
 .book .f{padding:1.8rem 2.4rem;border-right:1px solid var(--line);min-width:12.6rem}
 .book .f small{display:block;font-size:1rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
 .book .f b{display:block;font-weight:400;font-size:1.5rem;margin-top:.4rem}
@@ -113,7 +113,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 /* INTRO */
 .intro{background:var(--bas)}
 .intro .wrap{height:76rem}
-.intro h2{position:absolute;left:7.6rem;top:15rem;font-size:8rem;line-height:1}
+.intro h2{position:absolute;left:5.6rem;top:15rem;font-size:8rem;line-height:1}
 .intro p{position:absolute;left:8rem;top:52rem;width:47rem;font-size:1.8rem;line-height:1.6}
 .intro .media{position:absolute;left:82rem;top:10rem;width:54rem;height:56rem}
 @media (max-width:899px){
@@ -125,11 +125,11 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 
 /* ROOMS */
 .rooms{background:var(--char)}
-.rooms .wrap{padding:12rem 8rem 12rem}
+.rooms .wrap{padding:12rem 6rem 12rem}
 .rooms .top{display:flex;justify-content:space-between;align-items:flex-start}
 .rooms .top .media{width:24rem;height:30rem}
 .rooms h2{margin-top:2rem}
-.cards{display:grid;grid-template-columns:repeat(3,40rem);gap:3.2rem;margin-top:4.4rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2rem;margin-top:4.4rem}
 .card .media{height:48rem}
 .card h3{font-size:3rem;margin-top:2.4rem;line-height:1.1}
 .card p{font-size:1.4rem;opacity:.6;margin-top:.8rem}
@@ -147,9 +147,9 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .pool>.media{position:absolute;inset:0}
 .pool .shade{position:absolute;inset:auto 0 0;height:50rem;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0))}
 .pool .wrap{height:100%}
-.pool .txt{position:absolute;left:8rem;bottom:10rem}
+.pool .txt{position:absolute;left:6rem;bottom:10rem}
 .pool .txt h2{font-size:8rem;margin-top:2rem}
-.pool .inset{position:absolute;right:8rem;bottom:6rem;width:34rem;height:42rem}
+.pool .inset{position:absolute;right:6rem;bottom:6rem;width:34rem;height:42rem}
 @media (max-width:899px){
  .pool{height:auto}.pool>.media{position:relative;height:56rem}
  .pool .wrap{position:absolute;inset:0}.pool .txt{left:2rem;right:2rem;bottom:4rem}.pool .txt h2{font-size:4.6rem}
@@ -181,7 +181,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 
 /* EXPERIENCES */
 .exp{background:var(--char)}
-.exp .wrap{padding:12rem 8rem}
+.exp .wrap{padding:12rem 6rem}
 .exp .sub{margin-top:1.6rem;opacity:.7}
 .exp .cards{margin-top:6.4rem}
 .exp .card .media{height:50rem}
@@ -189,7 +189,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 
 /* LOCATION */
 .loc .wrap{height:82rem}
-.loc .media{position:absolute;left:8rem;top:11rem;width:80rem;height:60rem}
+.loc .media{position:absolute;left:6rem;top:11rem;width:80rem;height:60rem}
 .loc .txt{position:absolute;left:96.4rem;top:15rem;width:40rem}
 .loc h2{font-size:6rem}
 .loc p{margin-top:2.4rem;font-size:1.7rem}
@@ -204,7 +204,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .night .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 10%,rgba(0,0,0,.2) 70%)}
 .night .txt{position:absolute;left:0;right:0;top:30rem;text-align:center}
 .night h2{font-size:11.6rem;line-height:1;margin:2.4rem 0 4.4rem}
-.foot{position:absolute;left:8rem;right:8rem;bottom:4rem;border-top:1px solid var(--line);padding-top:4rem;display:flex;justify-content:space-between;align-items:flex-start;font-size:1.3rem}
+.foot{position:absolute;left:6rem;right:6rem;bottom:4rem;border-top:1px solid var(--line);padding-top:4rem;display:flex;justify-content:space-between;align-items:flex-start;font-size:1.3rem}
 .foot nav{display:flex;gap:3.2rem;opacity:.75}
 .foot .credit{font-size:1.2rem;opacity:.5;margin-top:1.2rem}
 @media (max-width:899px){.night{height:auto;min-height:84rem;padding-bottom:4rem}.night .txt{top:22rem}.night h2{font-size:5.6rem}.foot{position:absolute;left:2rem;right:2rem;flex-direction:column;gap:2rem}.foot nav{flex-wrap:wrap;gap:1.6rem 2.4rem}}
