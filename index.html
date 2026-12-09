@@ -13,6 +13,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
+
+<meta name="claude:search" content="A concept landing page for a fictional boutique hotel built into a black basalt sea cliff. The hero scrolls through one day, dawn to night, then the page moves through rooms, pool, dining, spa, experiences and booking. Dark, cinematic, editorial travel style with high-contrast serif type. A luxury hotel website and design portfolio piece.">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -49,8 +51,8 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 @media (max-width:899px){.dsk{display:none!important}.mob{display:block}.wrap{width:100%}}
 
 /* NAV */
-.nav{position:fixed;inset:0 0 auto;z-index:50;height:10rem;transition:background .4s,height .4s,backdrop-filter .4s}
-.nav.solid{background:rgba(11,11,12,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);height:7.6rem;border-bottom:1px solid var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:10rem;transition:background .4s,height .4s}
+.nav.solid{background:rgba(11,11,12,.94);height:7.6rem;border-bottom:1px solid var(--line)}
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8rem}
 .mark{font-size:1.6rem;font-weight:600;letter-spacing:.42em}
 .links{position:absolute;left:54rem;display:flex;gap:4rem;font-size:1.3rem;font-weight:500}
@@ -70,7 +72,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .h-copy h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .h-copy h1 .ln>span{display:block}
 .h-copy p{margin-top:2.4rem;font-size:1.7rem;opacity:.85}
-.book{position:absolute;right:8rem;bottom:8rem;display:flex;align-items:center;background:rgba(11,11,12,.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line)}
+.book{position:absolute;right:8rem;bottom:8rem;display:flex;align-items:center;background:rgba(11,11,12,.86);border:1px solid var(--line)}
 .book .f{padding:1.8rem 2.4rem;border-right:1px solid var(--line);min-width:12.6rem}
 .book .f small{display:block;font-size:1rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
 .book .f b{display:block;font-weight:400;font-size:1.5rem;margin-top:.4rem}
@@ -104,7 +106,7 @@ h1.serif,h2.serif,h3.serif{line-height:1}
 .media img,.media video{width:100%;height:100%;object-fit:cover}
 .media .vt{position:absolute;left:1.6rem;top:1.6rem;font-size:1rem;letter-spacing:.16em;padding:.6rem 1rem;background:rgba(0,0,0,.45)}
 .h2{font-size:7.2rem;line-height:1}
-.rv{will-change:transform,opacity}
+.rv{}
 
 /* INTRO */
 .intro{background:var(--bas)}
@@ -359,7 +361,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* smooth scroll on desktop */
 let lenis=null;
-if(!reduce&&!isMob()&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({duration:1.15});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(!reduce&&!isMob()&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({lerp:.14,wheelMultiplier:1.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 function goTo(id){const el=id==='top'?0:document.getElementById(id);if(lenis)lenis.scrollTo(el,{duration:1.4});else (el===0?scrollTo({top:0,behavior:'smooth'}):el.scrollIntoView({behavior:'smooth'}))}
 
 /* nav, menu, toast */
@@ -377,7 +379,7 @@ const cv=$('#day'),cx=cv.getContext('2d',{alpha:false});
 let set=null,blobs=[],bmp=new Map(),busy=new Set(),cur=-1,want=0,gen=0,sgen=0,natW=1600,natH=900;
 /* frames arrive as compressed files (about 12 MB in all); only a window of about 20 around the current one is unpacked, off the main thread, so memory stays low and scrolling never waits on unpacking */
 const WIN=10;
-function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);cur=-1;bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();gen++;fill();draw(want)}
+function size(){const r=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);cur=-1;bmp.forEach(b=>b.close&&b.close());bmp.clear();busy.clear();gen++;fill();draw(want)}
 function tw(){const s=Math.max(cv.width/natW,cv.height/natH);return Math.min(natW,Math.ceil(natW*s))}
 function unpack(i){if(bmp.has(i)||busy.has(i)||!blobs[i])return;busy.add(i);const g=gen;
  createImageBitmap(blobs[i],{resizeWidth:tw(),resizeQuality:'high'}).then(b=>{busy.delete(i);if(g!==gen||Math.abs(i-want)>WIN+4){b.close();return}bmp.set(i,b);if(Math.abs(i-want)<=2||cur<0)draw(want,true)}).catch(()=>busy.delete(i))}
@@ -413,8 +415,8 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)'},ctx=>{
    .to('#clock',{opacity:0,y:-30,duration:.08},.84)
    .to('#prog',{opacity:0,duration:.05},.9)
    .fromTo('#hend',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.9);
- ScrollTrigger.create({trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*3,pin:true,scrub:.6,animation:tl,anticipatePin:1,
-  onUpdate:s=>{const a=Math.min(Math.max((s.progress-.03)/.1,0),1);if(a>0||lastA>0){lastA=a;for(const el of fadeEls){el.style.opacity=1-a;el.style.transform=`translateY(${-40*a}px)`}}const p=Math.min(Math.max((s.progress-.06)/.84,0),1);draw(Math.round(p*(n()-1)));setTime(p)}});
+ ScrollTrigger.create({trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*2.2,pin:true,scrub:.35,animation:tl,anticipatePin:1,
+  onUpdate:s=>{const a=Math.min(Math.max((s.progress-.03)/.1,0),1);if(a>0||lastA>0){lastA=a;for(const el of fadeEls){el.style.opacity=1-a;el.style.transform=`translateY(${-40*a}px)`;el.style.visibility=a>=1?'hidden':''}}const p=Math.min(Math.max((s.progress-.06)/.84,0),1);draw(Math.round(p*(n()-1)));setTime(p)}});
  /* reveals */
  $$('.rv').forEach(el=>gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
  $$('.zoom img').forEach(im=>gsap.fromTo(im,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
